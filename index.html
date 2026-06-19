@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>爱游戏 · 轻量导航</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background: #ffffff;
+      color: #1e293b;
+      line-height: 1.6;
+    }
+
+    /* ----- 深色头图 + 顶部导航 ----- */
+    .header-wave {
+      background: linear-gradient(145deg, #0b1121 0%, #1a2639 100%);
+      padding: 0 5% 3.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .header-wave::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 100%;
+      height: 60px;
+      background: #ffffff;
+      border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+    }
+
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.25rem 0 0.5rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    .site-title {
+      font-weight: 600;
+      font-size: 1.3rem;
+      color: #e2e8f0;
+      letter-spacing: 0.5px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: #94a3b8;
+      text-decoration: none;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: #facc15;
+    }
+
+    .hero {
+      position: relative;
+      z-index: 2;
+      padding-top: 2.5rem;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 6vw, 3.6rem);
+      font-weight: 500;
+      color: #f1f5f9;
+      line-height: 1.2;
+      margin-bottom: 1.2rem;
+    }
+
+    .hero p {
+      color: #cbd5e1;
+      font-size: 1.15rem;
+      max-width: 650px;
+    }
+
+    .hero .accent {
+      color: #facc15;
+    }
+
+    /* ----- 浅色正文区（卡片 / 场景）----- */
+    .content-section {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 3.5rem 5% 4rem;
+    }
+
+    .section-head {
+      text-align: center;
+      margin-bottom: 2.8rem;
+    }
+
+    .section-head h2 {
+      font-size: 1.8rem;
+      font-weight: 500;
+      letter-spacing: -0.3px;
+      color: #0f172a;
+    }
+
+    .section-head .sub {
+      color: #64748b;
+      margin-top: 0.4rem;
+      font-size: 1rem;
+    }
+
+    .scenes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 2rem;
+    }
+
+    .scene-card {
+      background: #f8fafc;
+      border-radius: 18px;
+      padding: 2rem 1.5rem 1.8rem;
+      transition: all 0.2s ease;
+      border: 1px solid #e9edf2;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+    }
+
+    .scene-card:hover {
+      border-color: #facc15;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.04);
+      transform: translateY(-3px);
+    }
+
+    .scene-card .emoji-badge {
+      display: inline-block;
+      font-size: 2rem;
+      margin-bottom: 1rem;
+      background: #ffffff;
+      width: 54px;
+      height: 54px;
+      line-height: 54px;
+      text-align: center;
+      border-radius: 14px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+
+    .scene-card h3 {
+      font-size: 1.25rem;
+      font-weight: 500;
+      color: #0f172a;
+      margin-bottom: 0.6rem;
+    }
+
+    .scene-card p {
+      color: #475569;
+      font-size: 0.95rem;
+    }
+
+    .inline-link {
+      color: #b45309;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-thickness: 1px;
+      transition: color 0.2s;
+    }
+
+    .inline-link:hover {
+      color: #f59e0b;
+    }
+
+    /* ----- FAQ 摘要（常见说明）----- */
+    .faq-block {
+      margin-top: 4rem;
+      padding-top: 2rem;
+      border-top: 1px solid #e2e8f0;
+    }
+
+    .faq-block h3 {
+      font-size: 1.3rem;
+      font-weight: 500;
+      margin-bottom: 1.6rem;
+      color: #0f172a;
+    }
+
+    .faq-item {
+      margin-bottom: 1.2rem;
+    }
+
+    .faq-item strong {
+      display: block;
+      font-weight: 500;
+      color: #1e293b;
+      margin-bottom: 0.2rem;
+    }
+
+    .faq-item p {
+      color: #475569;
+      font-size: 0.95rem;
+      padding-left: 0.5rem;
+      border-left: 3px solid #facc15;
+      padding-left: 1rem;
+    }
+
+    .footer-note {
+      text-align: center;
+      padding: 2rem 0 3rem;
+      color: #94a3b8;
+      font-size: 0.9rem;
+      border-top: 1px solid #e9edf2;
+      margin-top: 2rem;
+    }
+
+    .footer-note a {
+      color: #b45309;
+      text-decoration: none;
+      font-weight: 450;
+    }
+
+    .footer-note a:hover {
+      color: #f59e0b;
+    }
+
+    /* 响应式细节 */
+    @media (max-width: 700px) {
+      .nav-bar {
+        flex-wrap: wrap;
+        gap: 1rem;
+      }
+      .nav-links {
+        gap: 1.2rem;
+      }
+      .hero h1 {
+        font-size: 2rem;
+      }
+      .content-section {
+        padding: 2rem 5% 3rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .nav-links a {
+        font-size: 0.85rem;
+      }
+      .scene-card {
+        padding: 1.5rem 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 深色头图 + 导航 -->
+  <header class="header-wave">
+    <div class="nav-bar">
+      <span class="site-title">︎↵ 爱游戏 · 轻导航</span>
+      <ul class="nav-links">
+        <li><a href="#scenes">场景</a></li>
+        <li><a href="#faq">说明</a></li>
+        <li><a href="https://ayx-panel.com" target="_blank">爱游戏</a></li>
+      </ul>
+    </div>
+
+    <div class="hero">
+      <h1>
+        一个页面，帮您<br>
+        快速识别 <span class="accent">爱游戏</span> 的用途
+      </h1>
+      <p>
+        您可能偶然看到 <strong>ayx-panel.com</strong> 这个链接，想知道它到底提供什么。
+        下面从三个常见使用场景切入，帮您在几分钟内建立大致印象。
+      </p>
+    </div>
+  </header>
+
+  <!-- 浅色正文区：核心介绍 + 三个场景模块 -->
+  <section class="content-section" id="scenes">
+    <div class="section-head">
+      <h2>三种典型使用场景</h2>
+      <div class="sub">不同的人，用 <a href="https://ayx-panel.com" class="inline-link">爱游戏</a> 做不同的事</div>
+    </div>
+
+    <div class="scenes-grid">
+      <!-- 卡片 1 -->
+      <div class="scene-card">
+        <div class="emoji-badge">🧭</div>
+        <h3>快速浏览与导航</h3>
+        <p>
+          第一次接触的用户，通常先打开首页扫一眼结构。
+          <a href="https://ayx-panel.com" class="inline-link">爱游戏</a>
+          的界面侧重信息归类，您可以通过顶部栏目了解功能分区，
+          几秒钟就能判断是否符合自己的需要。
+        </p>
+      </div>
+
+      <!-- 卡片 2 -->
+      <div class="scene-card">
+        <div class="emoji-badge">⚙️</div>
+        <h3>后台面板操作</h3>
+        <p>
+          对于需要配置或管理的用户，面板内提供了一系列工具模块。
+          从数据查看、基本设置到权限管理，布局清晰。
+          您可以把 <a href="https://ayx-panel.com" class="inline-link">爱游戏</a>
+          理解为某个系统的控制台入口，很多日常操作都可以在这里完成。
+        </p>
+      </div>
+
+      <!-- 卡片 3 -->
+      <div class="scene-card">
+        <div class="emoji-badge">📊</div>
+        <h3>信息查询与跟踪</h3>
+        <p>
+          部分用户使用它是为了获取动态或记录。
+          <a href="https://ayx-panel.com" class="inline-link">爱游戏</a>
+          提供了列表、筛选、详情页等组件，
+          方便您快速检索内容或跟踪某项事务的进展。
+        </p>
+      </div>
+    </div>
+
+    <!-- 常见说明（FAQ 摘要） -->
+    <div class="faq-block" id="faq">
+      <h3>常见说明 · 快速了解</h3>
+
+      <div class="faq-item">
+        <strong>▸ 这个网站是做什么的？</strong>
+        <p>
+          ayx-panel.com 是一个功能型面板页面，主要服务于特定场景下的信息管理和操作需求。
+          它不是一个普通的内容站，而更偏向工具属性。如果您觉得界面功能符合您的预期，可以进一步探索。
+        </p>
+      </div>
+
+      <div class="faq-item">
+        <strong>▸ 我需要注册或登录吗？</strong>
+        <p>
+          部分功能可能需要账户才能使用，具体取决于您访问的模块。
+          首页和导航区域通常免费开放浏览，以便您先评估是否适用。
+        </p>
+      </div>
+
+      <div class="faq-item">
+        <strong>▸ 如何获得更多帮助？</strong>
+        <p>
+          页面内一般会包含帮助入口或引导提示。您也可以直接查看
+          <a href="https://ayx-panel.com" class="inline-link">爱游戏</a>
+          的界面导航，很多疑问在浏览过程中就能找到答案。
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 底部 -->
+  <footer class="footer-note">
+    一个轻量的介绍页 · 关于 <a href="https://ayx-panel.com" target="_blank">爱游戏</a> 的用途导航
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://tyloricjode556.github.io/ayx-panel-com/sitemap.xml
